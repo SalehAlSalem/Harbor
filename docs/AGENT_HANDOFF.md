@@ -14,4 +14,7 @@ Prepare this personal fork to build an installable Harbor version through GitHub
 ## Verification and next step
 
 - Confirmed the local checkout was clean before changes and read the project `AGENTS.md`.
-- Next: validate and push the workflow change, dispatch a Windows run, and check whether it produces the installer artifact.
+- The first Windows run (49027033976) failed at `Fetch libmpv (Windows)` because the old `Harborofficial/Harbor` download URL returned 404.
+- `HarborCommunity/Harbor` serves the pinned `libmpv-2.dll`; `node scripts/fetch-libmpv.mjs` downloaded it locally and passed the script's SHA-256 check.
+- `pnpm run check` currently fails because `vp` is unavailable after a successful pnpm install. This is a project check setup issue, not a failure reported by the changed files.
+- Next: push the corrected libmpv URL, rerun the Windows workflow, and verify the installer artifact.

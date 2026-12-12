@@ -7,7 +7,16 @@ on:
         description: Build only macOS Intel and treat its failure as fatal.
         type: boolean
         default: false
+      windows-only:
+        description: Build only the Windows installer.
+        type: boolean
+        default: false
   workflow_dispatch:
+    inputs:
+      windows-only:
+        description: Build only the Windows installer.
+        type: boolean
+        default: true
   push:
     tags:
       - "v*"
@@ -35,6 +44,8 @@ jobs:
         platform: >-
           ${{ fromJSON(inputs.intel-only &&
           '[{"name":"macOS-Intel","runner":"macos-15-intel","target":"x86_64-apple-darwin","bundle":"dmg"}]' ||
+          inputs.windows-only &&
+          '[{"name":"Windows","runner":"windows-latest","target":"x86_64-pc-windows-msvc","bundle":"msi"}]' ||
           '[{"name":"Windows","runner":"windows-latest","target":"x86_64-pc-windows-msvc","bundle":"msi"},{"name":"macOS-AppleSilicon","runner":"macos-15","target":"aarch64-apple-darwin","bundle":"dmg"},{"name":"macOS-Intel","runner":"macos-15-intel","target":"x86_64-apple-darwin","bundle":"dmg"}]') }}
 
     steps:

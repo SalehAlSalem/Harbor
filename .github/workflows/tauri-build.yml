@@ -137,9 +137,12 @@ jobs:
           echo "Fetching ffmpeg and ffprobe..."
           if [[ "$TARGET" == *"windows"* ]]; then
             curl --retry 6 --retry-delay 4 --retry-all-errors -L "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" -o ffmpeg.zip
-            unzip -j ffmpeg.zip "*/bin/ffmpeg.exe" "*/bin/ffprobe.exe"
-            mv ffmpeg.exe "ffmpeg-${TARGET}${EXT}"
-            mv ffprobe.exe "ffprobe-${TARGET}${EXT}"
+            pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'ffmpeg.zip' -DestinationPath 'ffmpeg-extracted' -Force"
+            FFMPEG="$(find ffmpeg-extracted -type f -name ffmpeg.exe -print -quit)"
+            FFPROBE="$(find ffmpeg-extracted -type f -name ffprobe.exe -print -quit)"
+            test -n "$FFMPEG" && test -n "$FFPROBE"
+            mv "$FFMPEG" "ffmpeg-${TARGET}${EXT}"
+            mv "$FFPROBE" "ffprobe-${TARGET}${EXT}"
           elif [[ "$TARGET" == *"apple"* ]]; then
             if [[ "$TARGET" == *"aarch64"* ]]; then
               curl --retry 6 --retry-delay 4 --retry-all-errors -L "https://www.osxexperts.net/ffmpeg6arm.zip" -o ffmpeg.zip

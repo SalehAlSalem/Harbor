@@ -16,5 +16,6 @@ Prepare this personal fork to build an installable Harbor version through GitHub
 - Confirmed the local checkout was clean before changes and read the project `AGENTS.md`.
 - The first Windows run (49027033976) failed at `Fetch libmpv (Windows)` because the old `Harborofficial/Harbor` download URL returned 404.
 - `HarborCommunity/Harbor` serves the pinned `libmpv-2.dll`; `node scripts/fetch-libmpv.mjs` downloaded it locally and passed the script's SHA-256 check.
+- The second Windows run (49027634702) passed libmpv and mpv setup, then failed extracting FFmpeg because Git Bash on `windows-latest` has no `unzip`. The Windows workflow now uses PowerShell `Expand-Archive` for that ZIP.
 - `pnpm run check` currently fails because `vp` is unavailable after a successful pnpm install. This is a project check setup issue, not a failure reported by the changed files.
-- Next: push the corrected libmpv URL, rerun the Windows workflow, and verify the installer artifact.
+- Next: push the FFmpeg extraction fix, rerun the Windows workflow, and verify the installer artifact.
